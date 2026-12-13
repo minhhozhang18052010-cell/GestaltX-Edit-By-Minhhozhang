@@ -2,56 +2,75 @@
   <img src="GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="GestaltX" width="112" height="112">
 </p>
 
-<h1 align="center">GestaltX</h1>
+<h1 align="center">GestaltX - Edit by Minhhozhang</h1>
 
-[![Version](https://img.shields.io/badge/version-1.0.6-blue)](https://github.com/huamidev/GestaltX)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue)](https://github.com/minhhozhang18052010-cell/GestaltX-Edit-By-Minhhozhang/releases/tag/v2.1.0)
 [![Platform](https://img.shields.io/badge/iOS-27.x-black?logo=apple)](#compatibility)
 [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
 [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
 [English](README.md) · [简体中文](README_ZH-CN.md) · [日本語](README_JA.md) · [한국어](README_KO.md) · [Türkçe](README_TR.md)
 
-A MobileGestalt editor for iPhone and iPad. Developed by [huamidev](https://github.com/huamidev) & [Minhhozhang](https://github.com/minhhozhang18052010-cell).
+A modified version of GestaltX by [Minhhozhang](https://github.com/minhhozhang18052010-cell), based on the original by [huamidev](https://github.com/huamidev). This version includes bug fixes, additional features, and full Vietnamese localization.
 
-## Features
+## What's New in This Version
 
-| Category | Presets and tools |
-| --- | --- |
-| Display | Dynamic Island capability and layout, Always-On Display, AOD Vibrancy, high-luminance AOD, AOD flipbook, HDR photo display, wallpaper parallax, Liquid Glass low-power rendering, experimental PWM and DisplayPort flags |
-| Device | Model name, boot/shutdown chime, charge limit, tap to wake, Camera Control settings, Action Button settings, Collision SOS, Audio Mix, Spatial FaceTime audio |
-| iPad | Apple Pencil settings, Stage Manager capability, iPad app compatibility |
-| Intelligence | Independent region-code options, Apple Intelligence capability flag, on-device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, always-listening Hey Siri, and sales-region options for activation attempts on China-mainland devices |
-| Advanced | Apple internal feature flags, the system-wide InternalBuild flag with explicit enable confirmation, internal settings bundle, Security Research Device flag |
-| Field editor | Read, search, add, edit, and remove `CacheExtra` fields; local plist import/export; String, Integer, Real, Boolean, Data, Date, Array, and Dictionary values |
-| Changes | Automatic reading and manual re-read, staged before/after review, verified writes, per-preset restore |
-| Backups | Automatic initial backup before device editing, backup before every write, original-value records; open, export, restore, and delete |
-| Logs & respring | Actual exploit-stage logs and manual NeoSpring respring |
+### Hybrid Exploit Engine
+- **Switch between worse_query and hotd0g** sandbox escapes
+- Automatic fallback: if the selected engine cannot reach a path, GestaltX automatically tries the other one
+- hotd0g-only access for Facet tools (no App Group required)
+- Engine selection saved in settings
 
-Usually, changing the region code is enough to try enabling AI; there is no need to change Sales Region. Selecting United States for Region Code sets `RegionCode` to `LL` and keeps the sales-region suffix. You can also choose China (Mainland), Hong Kong, Taiwan, Japan or the United Kingdom. Sales Region and Region Code can be applied together: the sales suffix follows Sales Region, while the code follows Region Code.
+### Facet Tools (New Tab)
+- **Wallet Card Face** — Replace Apple Pay/Wallet card artwork
+- **Custom App Icons** — Change app icons with auto-hide original layout
+- **App Badges** — Customize or clear Home Screen red badges
+- **Status Bar** — Override carrier name, battery percentage, cellular bars, dual-SIM indicators
+- **Camera** — Hidden camera switches
+- **System Tweaks** — Hidden preference toggles for SpringBoard and global preferences
+- **Call Recording Tones** — Silence disclosure beeps
+- **Backups** — Full backup history with restore capability
+- **Session Log** — Activity log with export functionality
 
-*If you previously changed Sales Region, restore your device’s original sales region and apply it first.*
+### Vietnamese Localization
+- Full Vietnamese support throughout the app
+- All 11 languages included: English, Vietnamese, Simplified Chinese, Traditional Chinese (Taiwan/Hong Kong), Russian, Persian, Korean, Spanish, Japanese, Turkish
 
-Disabling a preset or using its Revert button restores the recorded original values and types. Keys that were originally absent are removed. If an older change has no original record, use Remove Added Fields only when you know those fields were added.
+### Credits
+- Developed by [huamidev](https://github.com/huamidev) & [Minhhozhang](https://github.com/minhhozhang18052010-cell)
+- Facet tools adapted from huamidev's Facet project
+- Vietnamese localization and hotd0g integration by Minhhozhang
 
-Presets modify capability flags; actual effects depend on the device and OS. China-mainland devices can use the Apple Intelligence and region options to attempt activation; availability also depends on the model, OS version, and Apple services.
+## Original Features
 
-### Apple Intelligence, Face ID and dictation
+The original GestaltX features are preserved:
 
-The [YumEdit 1.2.1 approach](https://github.com/H4CNPE/YumEdit/tree/v1.2.1) avoids spoofing the product, board and CPU. In Intelligence, **Apple Intelligence Capability** sets the generative-model flag to `1`, while the separate **Siri AI Mode** preset sets `SiriMode` to `2`. Neither changes hardware identity nor the device-specific On-Device Siri capability. These are experimental flags, not a guarantee of resource downloads or working Apple Intelligence. YumEdit later replaced this activation approach with an experimental two-stage workflow; GestaltX does not implement temporary hardware spoofing.
-
-If a previous hardware spoof broke Face ID or dictation, choose an original device backup in **Backups → Restore Hardware Identity**. Alternatively, import a verified original plist and use **Intelligence → Restore Hardware Identity**. Save or discard pending changes first. Recovery requires a verified same-device backup with the same `CacheData`, `CacheUUID` and cache version, whose product and board match the kernel-reported hardware. It restores only product, board, CPU and the original regulatory model number, preserving current AI, Siri, region and unrelated settings. Unlike YumEdit's region activation, recovery does not substitute a US regulatory model. Missing, incompatible or already-spoofed backups are rejected; original hardware values are never guessed.
-
-Recovery currently recognizes iPhone 11 through iPhone 15/15 Plus (including the second- and third-generation SE), checking the original CPU against the known chip for the physical product. Other products are rejected rather than guessing their chip. A backup is created before writing and the complete result is verified. **Fully restart the device, then test Face ID, dictation and Apple Intelligence.** This recovery addresses hardware-spoofing damage, not every possible Face ID fault; device-level behavior still requires testing on affected hardware.
+|| Category | Presets and tools |
+|| --- | --- |
+|| Display | Dynamic Island capability and layout, Always-On Display, AOD Vibrancy, high-luminance AOD, AOD flipbook, HDR photo display, wallpaper parallax, Liquid Glass low-power rendering, experimental PWM and DisplayPort flags |
+|| Device | Model name, boot/shutdown chime, charge limit, tap to wake, Camera Control settings, Action Button settings, Collision SOS, Audio Mix, Spatial FaceTime audio |
+|| iPad | Apple Pencil settings, Stage Manager capability, iPad app compatibility |
+|| Intelligence | Independent region-code options, Apple Intelligence capability flag, on-device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, always-listening Hey Siri, and sales-region options for activation attempts on China-mainland devices |
+|| Advanced | Apple internal feature flags, the system-wide InternalBuild flag with explicit enable confirmation, internal settings bundle, Security Research Device flag |
+|| Field editor | Read, search, add, edit, and remove `CacheExtra` fields; local plist import/export; String, Integer, Real, Boolean, Data, Date, Array, and Dictionary values |
+|| Changes | Automatic reading and manual re-read, staged before/after review, verified writes, per-preset restore |
+|| Backups | Automatic initial backup before device editing, backup before every write, original-value records; open, export, restore, and delete |
+|| Logs & respring | Actual exploit-stage logs and manual NeoSpring respring |
 
 ## Compatibility
 
-Supports **iOS / iPadOS 27.x**. **iOS / iPadOS 26.x is not supported for on-device MobileGestalt access.** Powered by [worse_query](https://github.com/forcequitOS/worse_query). SystemGroup access requires iOS 27; available features depend on the device and OS. Local plist editing is also supported.
+Supports **iOS / iPadOS 27.x**. **iOS / iPadOS 26.x is not supported for on-device MobileGestalt access.** Powered by [worse_query](https://github.com/forcequitOS/worse_query) and [hotd0g](https://github.com/lostfnm/hotd0g). SystemGroup access requires iOS 27; available features depend on the device and OS. Local plist editing is also supported.
+
+### Exploit Engine Notes
+- **worse_query**: Requires App Group entitlement; best on iOS 26/27
+- **hotd0g**: No App Group required; reads/writes `/private/var/mobile/Containers`, `/Media`, `/Library`; may not reach SystemGroup on some devices (automatic fallback to worse_query handles this)
+- **hotd0g requires matching bundle ID** for XPC connection to siriactionsd
 
 Signing requires a certificate and provisioning profile with at least one usable App Group. Sign the app and its embedded share extension with at least one **common App Group**, and keep the extension when re-signing. Both processes detect their actual signed App Groups at runtime. Distributed IPAs carry ad-hoc signatures with these entitlements embedded so SideStore and AltStore can detect them when re-signing; they are not signed with a developer certificate.
 
 ## Download
 
-Download the IPA from [Releases](https://github.com/huamidev/GestaltX/releases/latest).
+Download the IPA from [Releases](https://github.com/minhhozhang18052010-cell/GestaltX-Edit-By-Minhhozhang/releases/latest).
 Some users report incomplete downloads with Safari on iOS 27. If the file is
 reported as damaged or cannot be extracted, download it again; several attempts
 may be needed. Try another browser if it persists. The cause has not been confirmed.
@@ -64,26 +83,28 @@ Some original plists contain no unique device identifiers. Export a copy from Ge
 
 Shared files are checked at launch and on return to the foreground. Pending edits are preserved until you save or discard them. Confirmed imports open as local documents. **MG Control** supports adding, editing, renaming and deleting typed keys and values. Use **Restore Imported Plist** to restore a verified file to this device; restoration requires a matching system cache layout and an additional confirmation, backs up the current file, and verifies the write. Restart the device afterward.
 
-## Language support
+## Language Support
 
 GestaltX follows your iOS language settings, with English as the default and fallback. Persian includes right-to-left layout support.
 
-| Language | Locale |
-| --- | --- |
-| English | `en` |
-| 简体中文 — Simplified Chinese | `zh-Hans` |
-| 繁體中文（台灣）— Traditional Chinese (Taiwan) | `zh-Hant-TW` |
-| 繁體中文（香港）— Traditional Chinese (Hong Kong) | `zh-Hant-HK` |
-| Tiếng Việt — Vietnamese | `vi` |
-| Русский — Russian | `ru` |
-| فارسی — Persian | `fa` |
-| 한국어 — Korean | `ko` |
-| Español — Spanish | `es` |
-| 日本語 — Japanese | `ja` |
-| Türkçe — Turkish | `tr` |
+|| Language | Locale |
+|| --- | --- |
+|| English | `en` |
+|| 简体中文 — Simplified Chinese | `zh-Hans` |
+|| 繁體中文（台灣）— Traditional Chinese (Taiwan) | `zh-Hant-TW` |
+|| 繁體中文（香港）— Traditional Chinese (Hong Kong) | `zh-Hant-HK` |
+|| Tiếng Việt — Vietnamese | `vi` |
+|| Русский — Russian | `ru` |
+|| فارسی — Persian | `fa` |
+|| 한국어 — Korean | `ko` |
+|| Español — Spanish | `es` |
+|| 日本語 — Japanese | `ja` |
+|| Türkçe — Turkish | `tr` |
 
 ## Credits
 
+### Original GestaltX
+- [huamidev](https://github.com/huamidev) — Original GestaltX developer
 - [forcequitOS / Taj C — worse_query](https://github.com/forcequitOS/worse_query)
 - [neonmodder123](https://github.com/neonmodder123)
 - [skadz108](https://github.com/skadz108)
@@ -93,6 +114,13 @@ GestaltX follows your iOS language settings, with English as the default and fal
 - [leminlimez — Nugget](https://github.com/leminlimez/Nugget)
 - [rooootdev — mond](https://github.com/rooootdev/mond)
 - [frs0n — GestaltEdit](https://github.com/frs0n/GestaltEdit)
+
+### Facet Tools
+- [huamidev](https://github.com/huamidev) — Facet project
+- Facet tools adapted and integrated by [Minhhozhang](https://github.com/minhhozhang18052010-cell)
+
+### This Version
+- [Minhhozhang](https://github.com/minhhozhang18052010-cell) — Vietnamese localization, hotd0g integration, hybrid engine, Facet integration
 
 ## Disclaimer
 
@@ -104,12 +132,4 @@ Back up your data before making changes. Modifying MobileGestalt may cause syste
 
 [GNU GPL v3](LICENSE) · Copyright © 2026 huamidev & Minhhozhang.
 
-## Star History
-
-<a href="https://www.star-history.com/#huamidev/GestaltX&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=huamidev/GestaltX&amp;type=Date&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=huamidev/GestaltX&amp;type=Date" />
-    <img width="480" alt="GestaltX Star History" src="https://api.star-history.com/svg?repos=huamidev/GestaltX&amp;type=Date" />
-  </picture>
-</a>
+This is a modified version of GestaltX. The original project is available at [huamidev/GestaltX](https://github.com/huamidev/GestaltX).

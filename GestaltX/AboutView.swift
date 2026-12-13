@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 huamidev
+// Copyright (C) 2026 huamidev & Minhhozhang
 import SwiftUI
 
 struct AboutView: View {
@@ -11,9 +11,10 @@ struct AboutView: View {
                     BrandMark(size: 44)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("GestaltX").font(.headline)
+                        Text("Edit by Minhhozhang").font(.caption).foregroundStyle(.secondary)
                     }
                 }.padding(.vertical, 6)
-                Link(destination: GestaltBrand.projects) {
+                Link(destination: URL(string: "https://github.com/minhhozhang18052010-cell/GestaltX-Edit-By-Minhhozhang")!) {
                     Label { Text(L("GitHub Repository")) } icon: {
                         Image("GitHubMark").renderingMode(.template).resizable().scaledToFit()
                             .frame(width: 22, height: 22).foregroundStyle(Color(uiColor: .label))
@@ -64,7 +65,7 @@ struct AboutView: View {
         return VStack(spacing: 8) {
             Text("Version: \(GestaltBrand.version) (\(GestaltBrand.build))")
                 .foregroundStyle(.secondary)
-            Text("Developed by huamidev & Minhhozhang")
+            Text("Modified by Minhhozhang · Original by huamidev")
                 .foregroundStyle(.secondary.opacity(0.7))
             Text("© \(String(year)) huamidev & Minhhozhang. All rights reserved.")
                 .foregroundStyle(.secondary.opacity(0.5))
@@ -95,7 +96,8 @@ struct CreditsView: View {
                 licensedCredit("idevice", author: "Jackson Coxson", license: "MIT", file: "idevice-MIT", url: "https://github.com/jkcoxson/idevice")
                 licensedCredit("Pocket Poster", author: "leminlimez", license: "GPL v3", file: "Pocket-Poster-GPL-3.0", url: "https://github.com/leminlimez/Pocket-Poster")
                 licensedCredit("hotd0g", author: "Simon Münch · lostfnm", license: "GPL v3", file: "GestaltX-GPL-3.0", url: "https://github.com/lostfnm/hotd0g")
-                credit("Vietnamese localization & hotd0g integration", author: "Minhhozhang", url: "https://github.com/huamidev/GestaltX")
+                licensedCredit("Facet tools", author: "huamidev", license: "GPL v3", file: "GestaltX-GPL-3.0", url: "https://github.com/huamidev")
+                credit("Vietnamese localization & hotd0g integration", author: "Minhhozhang", url: "https://github.com/minhhozhang18052010-cell")
             }
         }
         .navigationTitle(L("Credits & Licenses"))
